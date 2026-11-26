@@ -1,0 +1,232 @@
+/* Global Content */
+
+@import "./css/typography.css";
+@import "./css/overlay.css";
+
+:root {
+    --color-yellow: oklch(87.30% 0.140 93.54);
+    --color-blue: oklch(47.12% 0.081 226.30);
+    --color-black: oklch(0 0 0);
+    --color-green: oklch(68.7% .109 195.69);
+    --color-white: oklch(1 0 0);
+    /* #f19649 */
+    --color-orange: oklch(0.7532 0.1424 58.16);
+}
+
+body {
+    background-color: var(--color-white);
+    font-family: "Myriad Pro", ui-sans-serif, system-ui, sans-serif;
+	line-height: 1.5;
+}
+/* Header Content */
+
+header {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    /* width: 100%; */
+    width: 1150px;
+    margin: auto;
+}
+header * {
+    margin: auto;
+    padding: 1rem;
+}
+header img {
+    max-width: 100%;
+}
+
+/* Main Content */
+main {
+    /* width: 100%; */
+    width: 1150px;
+    margin: auto;
+}
+
+main button {
+    border-radius: 16px;
+    padding: 0.5rem;
+}
+.sign-up-wrapper > div {
+    margin: 1rem;
+    padding: 1rem;
+}
+.sign-up-wrapper .information {
+    padding-y: 2rem;
+}
+.sign-up-wrapper > div > button {
+    margin: auto;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+footer .completely-shropshire-mission {
+    /* width: 100%; */
+    width: 1150px;
+    margin: auto;
+}
+
+/* Class Definitions */
+
+.contact-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 1rem;
+}
+.contact-wrapper p {
+    justify-content: space-around;
+    margin: auto;
+}
+.social-wrapper {
+    padding-top: 1.5rem;
+    margin: 0 33%;
+}
+
+.wrekin-container {
+    /* Children are absolutely positioned, so size the box from the SVG viewBox ratio */
+    aspect-ratio: 2048 / 966;
+    position: relative;
+    max-width: 1920px;
+    margin: 0 auto;
+}
+
+.wrekin {
+    color: var(--color-blue);
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.completely-shropshire-mission {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    padding: 15%;
+    box-sizing: border-box;
+}
+.completely-shropshire-mission h3 {
+    padding-bottom: 0.5rem;
+}
+
+@media (width <= 1250px) {
+    header img {
+        padding: 1rem 0;
+    }
+    .sign-up-wrapper {
+        flex-direction: column;
+    }
+    .social-wrapper {
+        margin: 0;
+    }
+    /* Narrow screens: the box grows with the text and the SVG is cropped to
+       its centre, anchored to the bottom, so the text always sits on the blue */
+    .wrekin-container {
+        aspect-ratio: auto;
+    }
+    .completely-shropshire-mission {
+        position: relative;
+        padding: 45% 8% 8%;
+        justify-content: flex-start;
+    }
+    header {
+        max-width: 100%;
+    }
+    main {
+        max-width: 100%;
+    }
+    footer {
+        max-width: 100%;
+    }
+    footer * {
+        max-width: 100%;
+    }
+}
+.social-logo {
+    height: 80px;
+    width: 80px;
+}
+.full-width {
+    width: 100%;
+}
+.flex {
+    display: flex;
+    gap: 1rem;
+}
+.flex-col {
+    flex-direction: column;
+}
+.space-around {
+    justify-content: space-around;
+}
+.space-between {
+    justify-content: space-between;
+}
+.button {
+    border: 1px solid;
+    font-weight: 700;
+    padding: 0.5rem
+}
+.rounded {
+    border-radius: 16px;
+}
+.headline {
+    font-weight: 700;
+    padding: 0.5rem 0;
+}
+.blue {
+    background-color: var(--color-blue);
+    border-color: var(--color-blue);
+}
+.green {
+    background-color: var(--color-green);
+    border-color: var(--color-green);
+}
+.yellow {
+    background-color: var(--color-yellow);
+    border-color: var(--color-yellow);
+}
+.orange {
+    background-color: var(--color-orange);
+    border-color: var(--color-orange);
+}
+.text-black {
+    color: var(--color-black);
+}
+.text-white {
+    color: var(--color-white);
+}
+
+.text-large{
+    font-size: clamp(1.2rem, 1rem + 1vw, 1.75rem);
+}
+h1 {
+    font-size: clamp(1.75rem, 1.2rem + 2.5vw, 3rem);
+}
+h2,
+.headline {
+    font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2.25rem);
+}
+h3 {
+    font-size: clamp(1.2rem, 1rem + 1vw, 1.75rem);
+}
+h4,
+.information,
+.button  {
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.375rem);
+}
+h5 {
+    font-size: 1.125rem;
+}
+p {
+    font-size: 1.0625rem;
+}

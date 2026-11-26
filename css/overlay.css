@@ -1,0 +1,210 @@
+/* Entry overlay ("door")
+ *
+ * Shown from first paint, before any script runs, so the page never flashes
+ * up first. js/overlay.js opens it on any click (or Escape). When JS is off,
+ * the <noscript> rule in index.html hides it and lifts the scroll lock, since
+ * nothing could open it.
+ */
+
+:root {
+    /* Where the top fade ends */
+    --door-end: color-mix(in oklab, var(--color-blue), var(--color-white) 15%);
+}
+
+html.doors-closed {
+    overflow: hidden;
+}
+
+.door-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+}
+.door-overlay[hidden] {
+    display: none;
+}
+/* Focus lands on the dialog itself on load (not the button), so no ring
+   shows; the first Tab reaches the button. */
+.door-overlay:focus {
+    outline: none;
+}
+
+.door-face {
+    --logo-inset: clamp(1rem, 2.5vw, 2rem);
+    --logo-size: clamp(192px, 21vw, 288px);
+
+    position: absolute;
+    inset: 0;
+    display: grid;
+    /* minmax(0, …): an auto track can grow to the content's max-content width */
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr; /* headings, then the hill takes the rest */
+    overflow: hidden;
+    font-family: "Myriad Pro", ui-sans-serif, system-ui, sans-serif;
+    cursor: pointer;
+}
+
+/* The sky is its own layer so the opening animation can cut a hole in it */
+.door-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--color-blue); /* for browsers without gradient interpolation */
+    background: linear-gradient(in oklch, var(--color-blue), var(--door-end) 30%);
+}
+
+.door-logo {
+    position: absolute;
+    top: var(--logo-inset);
+    right: var(--logo-inset);
+    width: var(--logo-size);
+    height: auto;
+}
+
+.door-intro {
+    position: relative; /* paint above the positioned sky layer */
+    justify-self: center;
+    text-align: center;
+    /* Narrow screens: start below the corner logo */
+    padding: calc(var(--logo-inset) + var(--logo-size) + 1rem) 1.5rem 1.5rem;
+}
+@media (width >= 1000px) {
+    /* Wide screens: keep the text out of the logo's column instead */
+    .door-intro {
+        padding: clamp(1.5rem, 6dvh, 4rem) calc(var(--logo-inset) + var(--logo-size) + 1rem) 1.5rem;
+    }
+}
+.door-title {
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    font-size: clamp(2.5rem, min(6.5vw, 9dvh), 6rem);
+}
+.door-title span {
+    display: block;
+}
+.door-title-sell {
+    color: var(--color-orange);
+}
+.door-title-faff {
+    color: var(--color-green);
+}
+.door-tagline {
+    margin-top: 0.75em;
+    color: var(--color-white);
+    font-size: clamp(1.15rem, 0.9rem + 1vw, 1.75rem);
+    line-height: 1.3;
+}
+
+/* The hill fills every pixel below the headings. Both SVGs keep the
+   silhouette's true proportions (uniform scale, as in the footer) and are
+   anchored at the top: on wide screens the surplus black base is cropped from
+   the bottom, on narrow ones the sides are cropped. */
+.door-hill {
+    position: relative;
+    /* Lowest ridge point is y 772, 450 units below the viewBox top (322):
+       450 / 2048 = 22vw at full width, plus room for the launch row. */
+    min-height: calc(22vw + 11rem);
+}
+.door-hill svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.door-arcs {
+    overflow: visible; /* the rings grow past the hill area while opening */
+}
+.arc-yellow {
+    fill: var(--color-yellow);
+}
+.arc-ring {
+    fill: none;
+    stroke-width: 44; /* 42-unit bands plus 2 units of overlap to hide seams */
+}
+.arc-orange {
+    stroke: var(--color-orange);
+}
+.arc-blue {
+    stroke: var(--color-blue);
+}
+
+/* Hill + launch row: one layer, so it can sink away as a unit */
+.door-front {
+    position: absolute;
+    inset: 0;
+}
+.door-front svg {
+    color: var(--color-black); /* the footer's wrekin shape fills with currentColor */
+}
+
+.door-launch {
+    /* Sits on the hill's black base, at the bottom of the screen */
+    position: absolute;
+    inset: auto 0 0 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(2rem, 6vw, 6rem);
+    row-gap: 1.25rem;
+    padding: 1rem 1.5rem clamp(1.75rem, 4dvh, 3rem);
+    color: var(--color-white);
+}
+.door-launch-text {
+    justify-self: end;
+    text-align: right;
+    line-height: 1.2;
+}
+.door-launch-label {
+    display: block;
+    color: var(--color-orange);
+    font-weight: 600;
+    font-size: clamp(1.125rem, 0.95rem + 0.8vw, 1.6rem);
+}
+.door-launch-date {
+    display: block;
+    margin-top: 0.15em;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.6rem);
+}
+.door-cta {
+    justify-self: start;
+    font: inherit;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.375rem);
+    color: var(--color-white);
+    background: var(--color-green);
+    border: 0;
+    border-radius: 999px;
+    padding: 0.85em 1.75em;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+.door-cta:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+.door-cta:focus-visible {
+    outline: 3px solid var(--color-white);
+    outline-offset: 4px;
+}
+
+@media (width <= 640px) {
+    .door-launch {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        text-align: center;
+    }
+    .door-launch-text {
+        justify-self: center;
+        text-align: center;
+    }
+    .door-cta {
+        justify-self: center;
+    }
+}
+
+/* Reduced motion: no rainbow, a short crossfade */
+.door-overlay.is-fading {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
